@@ -16,14 +16,14 @@ html,body{
     #050309;
   color:#f5f3ff;
   font:14px/1.5 "Cairo","Tahoma",Arial,sans-serif;
-  display:flex;align-items:center;justify-content:center;
-  padding:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px 12px 46px;
   overflow-x:hidden;overflow-y:auto
 }
 #w{
   width:min(96vw,900px);
-  display:flex;flex-direction:column;gap:12px;
-  padding:18px 20px;
+  display:flex;flex-direction:column;gap:20px;
+  padding:20px 22px;
   background:linear-gradient(145deg,rgba(16,6,32,.96),rgba(19,14,9,.96));
   border:1.5px solid rgba(126,34,206,.78);
   border-radius:24px;
@@ -33,10 +33,10 @@ html,body{
 .bubble{
   position:relative;
   background:linear-gradient(125deg,rgba(33,5,64,.88) 0%,rgba(22,15,8,.94) 100%);
-  border:1.5px solid rgba(107,33,168,.82);
+  border:1.5px solid rgba(250,204,21,.78);
   border-radius:18px;
   padding:14px 18px;
-  box-shadow:none
+  box-shadow:0 0 0 1px rgba(250,204,21,.14),0 10px 26px rgba(0,0,0,.45)
 }
 .bubble::before{
   content:none
@@ -117,8 +117,23 @@ html,body{
 .phone-ico{width:17px;height:17px;flex-shrink:0}
 .phone-ico.wa{color:#4ade80}
 .phone-ico.tel{color:#fde047}
+#loader-credit{
+  position:fixed;
+  bottom:14px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-family:"Cairo","Tahoma",Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  color:rgba(216,180,254,.82);
+  letter-spacing:.04em;
+  pointer-events:none;
+}
+#loader-credit span{color:#facc15}
 html[dir="rtl"] .lbl{white-space:nowrap}
 @media (max-height:680px){
+  #w{gap:14px}
   .bubble{padding:9px 12px}
   .row{padding:7px 11px}
 }
@@ -162,6 +177,7 @@ html[dir="rtl"] .lbl{white-space:nowrap}
     </div>
   </div>
 </div>
+<div id="loader-credit">&copy; <span>هندسة وتصميم</span> م. محمد المنسي</div>
 
 <script src="js/i18n.js"></script>
 <script>
