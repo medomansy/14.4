@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="ar" dir="rtl" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
@@ -22,9 +22,9 @@ html,body{
 }
 #w{
   width:min(96vw,1080px);
-  min-height:min(82dvh,760px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:24px;
-  padding:28px 28px 22px;
+  min-height:min(86dvh,790px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:30px;
+  padding:30px 28px 24px;
   background:linear-gradient(145deg,rgba(16,6,32,.96),rgba(19,14,9,.96));
   border:2px solid rgba(250,204,21,.72);
   border-radius:26px;
@@ -58,7 +58,12 @@ html,body{
   display:block;font-family:"Cairo","Tahoma",Arial,sans-serif;font-size:clamp(12px,1.15vw,15px);font-weight:700;
   color:#ffffff;letter-spacing:.08em;margin-top:2px
 }
-.grid-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-rows{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:6px
+}
 .row{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:14px 18px;
@@ -68,7 +73,10 @@ html,body{
 .lbl{color:#c4b5fd;white-space:nowrap;font-size:clamp(13px,1.05vw,15px)}
 .val{text-align:left;word-break:break-word;color:#fffbeb;font-weight:700;font-size:clamp(13px,1.1vw,15px)}
 .ok{color:#4ade80}.warn{color:#fde047}.err{color:#ef4444}.unsup-purp{color:#a855f7}.dim{color:#94a3b8}
-#picker{display:none}
+#picker{
+  display:none;
+  margin:8px 0
+}
 .ptitle{font-size:clamp(13px,1.05vw,15px);color:#ef4444;margin-bottom:12px;text-align:center;font-weight:700}
 .btns{display:flex;gap:14px}
 .btn{
@@ -89,27 +97,39 @@ html,body{
 .btn:disabled{background:#1e1b2e;color:#64748b;cursor:not-allowed;box-shadow:none}
 #note{margin-top:10px;font-size:12px;color:#ddd6fe;min-height:16px;text-align:center}
 
-.footer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:22px}
+.footer{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:22px;padding:24px 22px 20px;margin-top:8px
+}
 .footer-by-bubble{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:10px 26px;
+  padding:10px 30px;
   border-radius:999px;
   background:linear-gradient(125deg,rgba(59,7,100,.82),rgba(36,27,13,.92));
-  border:1.5px solid rgba(250,204,21,.75);
+  border:1.5px solid rgba(250,204,21,.82);
   box-shadow:0 6px 18px rgba(0,0,0,.38)
 }
 .footer-name{
   font-family:"Amiri","Noto Kufi Arabic","Tahoma",serif;
-  font-size:clamp(16px,1.45vw,21px);font-weight:900;
-  color:#d8b4fe;text-shadow:0 2px 14px rgba(216,180,254,.24)
+  font-size:clamp(17px,1.5vw,22px);font-weight:900;
+  color:#facc15;
+  text-shadow:0 2px 14px rgba(250,204,21,.35)
 }
-.by-gold{color:#facc15;font-weight:800;margin-left:6px}
-.srv-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;margin-top:4px}
+.contact-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  margin-top:2px
+}
 .srv-pill{
-  padding:7px 18px;
+  padding:9px 20px;
   background:linear-gradient(120deg,rgba(168,85,247,.28),rgba(250,204,21,.22));
-  border:1px solid rgba(253,224,71,.50);border-radius:999px;
-  color:#fffbeb;font-size:13px;font-weight:700
+  border:1.5px solid rgba(253,224,71,.58);border-radius:999px;
+  color:#fffbeb;font-size:14px;font-weight:700;
+  white-space:nowrap
 }
 .footer-phone{
   position:relative;
@@ -118,17 +138,17 @@ html,body{
   font:800 clamp(14px,1.15vw,16px)/1.1 "Courier New",Courier,monospace;
   color:#fffbeb;
   background:linear-gradient(125deg,rgba(46,7,82,.92) 0%,rgba(26,18,9,.96) 100%);
-  border:1.5px solid rgba(250,204,21,.75);
+  border:1.5px solid rgba(250,204,21,.82);
   border-radius:999px;padding:10px 26px;letter-spacing:.12em;
-  margin-top:8px;
-  box-shadow:0 8px 20px rgba(147,51,234,.28),inset 0 1px 0 rgba(255,255,255,.12)
+  box-shadow:0 8px 20px rgba(147,51,234,.28),inset 0 1px 0 rgba(255,255,255,.12);
+  white-space:nowrap
 }
 .phone-ico{width:18px;height:18px;flex-shrink:0}
 .phone-ico.wa{color:#4ade80}
 .phone-ico.tel{color:#fde047}
 
 .copyright-bar{
-  margin-top:6px;
+  margin-top:4px;
   padding-top:14px;
   width:100%;
   border-top:1px solid rgba(250,204,21,.26);
@@ -143,11 +163,16 @@ html,body{
 
 html[dir="rtl"] .lbl{white-space:nowrap}
 @media (max-height:740px){
-  #w{min-height:auto;gap:16px;padding:20px}
+  #w{min-height:auto;gap:22px;padding:20px}
   .bubble{padding:14px 16px}
   .row{padding:10px 14px}
 }
-@media (max-width:680px){.grid-rows{grid-template-columns:1fr}.btns{flex-direction:column}}
+@media (max-width:760px){
+  .grid-rows{grid-template-columns:1fr}
+  .btns{flex-direction:column}
+  .contact-row{gap:10px}
+  .footer-phone{order:1;width:100%;max-width:290px}
+}
 </style>
 </head>
 <body>
@@ -173,19 +198,22 @@ html[dir="rtl"] .lbl{white-space:nowrap}
   </div>
   <div class="bubble footer">
     <div class="footer-by-bubble">
-      <div class="footer-name"><span class="by-gold">تمت بواسطة</span> م. محمد المنسي</div>
+      <div class="footer-name">تمت بواسطة م. محمد المنسي</div>
     </div>
-    <div class="srv-pills">
-      <span class="srv-pill">بيع</span><span class="srv-pill">صيانة</span><span class="srv-pill">دعم</span><span class="srv-pill">تنزيل ألعاب</span>
-    </div>
-    <div class="footer-phone">
-      <svg class="phone-ico wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.1.1.8-.1 1.4z"/>
-      </svg>
-      <span>01065670546</span>
-      <svg class="phone-ico tel" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z"/>
-      </svg>
+    <div class="contact-row">
+      <span class="srv-pill">بيع</span>
+      <span class="srv-pill">صيانة</span>
+      <div class="footer-phone">
+        <svg class="phone-ico wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.1.1.8-.1 1.4z"/>
+        </svg>
+        <span>01065670546</span>
+        <svg class="phone-ico tel" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z"/>
+        </svg>
+      </div>
+      <span class="srv-pill">دعم</span>
+      <span class="srv-pill">تنزيل ألعاب</span>
     </div>
     <div class="copyright-bar">&copy; <span>هندسة وتصميم</span> م. محمد المنسي</div>
   </div>
@@ -219,7 +247,7 @@ html[dir="rtl"] .lbl{white-space:nowrap}
     };
 
     var key = null, fwnum = null;
-    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    var m = /PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent);
     if (m) {
         var ms = parseInt(m[2], 16).toString(16);
         if (ms.length < 2) ms = "0" + ms;
@@ -372,3 +400,10 @@ html[dir="rtl"] .lbl{white-space:nowrap}
 </script>
 </body>
 </html>
+"""
+
+with open("index-v3.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index-v3.html successfully")
+
