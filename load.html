@@ -1,204 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" manifest="cache.appcache">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>المنسي لخدمات البلايستيشن | تحميل</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800;900&family=Amiri:wght@700&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body {
-        min-height: 100dvh;
-        background:
-          radial-gradient(ellipse 80% 55% at 15% 0%,rgba(168,85,247,.26),transparent 60%),
-          radial-gradient(ellipse 80% 55% at 85% 100%,rgba(250,204,21,.20),transparent 60%),
-          #07050d;
-        color: #f5f3ff;
-        font: 14px/1.7 "Cairo","Tahoma",Arial,sans-serif;
-      }
-      #brand {
-        padding: 18px 24px;
-        border-bottom: 1.5px solid rgba(126,34,206,.78);
-        background: linear-gradient(145deg,rgba(16,6,32,.97),rgba(26,18,9,.96));
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 8px;
-      }
-      .brand-title {
-        font-family: "Noto Kufi Arabic","Cairo","Tahoma",sans-serif;
-        font-size: clamp(20px,2.4vw,30px);
-        font-weight: 900;
-        line-height: 1.25;
-        color: #facc15;
-        text-shadow: 0 2px 18px rgba(250,204,21,.40);
-      }
-      .brand-stars { color: #facc15; margin: 0 8px; }
-      .brand-meta {
-        font-family: "Cairo","Tahoma",sans-serif;
-        font-size: clamp(12px,1.15vw,15px);
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: .06em;
-      }
-      .brand-phone {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        direction: ltr;
-        unicode-bidi: embed;
-        font: 800 clamp(13px,1.1vw,15px)/1.1 "Courier New",Courier,monospace;
-        color: #fffbeb;
-        background: linear-gradient(125deg,rgba(46,7,82,.90) 0%,rgba(26,18,9,.96) 100%);
-        border: 1px solid rgba(126,34,206,.82);
-        border-radius: 999px;
-        padding: 6px 18px;
-        letter-spacing: .1em;
-      }
-      .phone-ico { width: 17px; height: 17px; flex-shrink: 0; }
-      .phone-ico.wa { color: #4ade80; }
-      .phone-ico.tel { color: #fde047; }
-      #spin {
-        position: fixed;
-        top: calc(50% + 20px);
-        left: 50%;
-        width: 48px;
-        height: 48px;
-        margin: -24px 0 0 -24px;
-        border: 4px solid rgba(192,132,252,.28);
-        border-top-color: #facc15;
-        border-right-color: #c084fc;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-      @keyframes spin { to { transform: rotate(360deg); } }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنسي لخدمات البلايستيشن | تحميل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800;900&family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100dvh;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 25%,rgba(107,33,168,.36),transparent 65%),
+    radial-gradient(ellipse 75% 60% at 50% 85%,rgba(67,20,120,.28),transparent 70%),
+    linear-gradient(180deg,#080412 0%,#120724 52%,#07040e 100%);
+  color:#f5f3ff;
+  font:15px/1.55 "Cairo","Tahoma",Arial,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px 18px 28px;
+  overflow-x:hidden;overflow-y:auto
+}
+#w{
+  width:min(96vw,1080px);
+  min-height:min(86dvh,790px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:30px;
+  padding:30px 28px 24px;
+  background:linear-gradient(160deg,rgba(18,7,36,.95),rgba(13,9,20,.97));
+  border:2px solid rgba(192,132,252,.72);
+  border-radius:26px;
+  box-shadow:0 24px 60px rgba(0,0,0,.82),0 0 0 1px rgba(126,34,206,.45),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden
+}
+.bubble{
+  position:relative;
+  background:linear-gradient(145deg,rgba(36,9,70,.86),rgba(18,12,28,.93));
+  border:1.5px solid rgba(192,132,252,.78);
+  border-radius:20px;
+  padding:18px 22px;
+  box-shadow:0 0 0 1px rgba(192,132,252,.14),0 12px 28px rgba(0,0,0,.45)
+}
+.brand{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;padding:20px 22px
+}
+.brand-title{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
+  font-family:"Noto Kufi Arabic","Cairo","Tahoma",sans-serif;
+  font-size:clamp(26px,3.1vw,42px);font-weight:900;line-height:1.25;
+  color:#facc15;text-shadow:0 2px 18px rgba(250,204,21,.42)
+}
+.star-gold{
+  color:#facc15;font-size:clamp(22px,2.4vw,32px);line-height:1;
+  text-shadow:0 0 12px rgba(250,204,21,.55)
+}
+.brand-sub{
+  display:block;font-family:"Cairo","Tahoma",Arial,sans-serif;font-size:clamp(12px,1.15vw,15px);font-weight:700;
+  color:#ffffff;letter-spacing:.08em;margin-top:2px
+}
+.stage{
+  flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  min-height:240px;
+  text-align:center
+}
+.status-card{
+  width:min(100%,540px);
+  padding:26px 24px;
+  border-radius:20px;
+  background:linear-gradient(155deg,rgba(44,12,86,.78),rgba(19,14,29,.92));
+  border:1.5px solid rgba(192,132,252,.65);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;align-items:center;gap:12px
+}
+.spinner{
+  width:42px;height:42px;border-radius:50%;
+  border:4px solid rgba(192,132,252,.25);
+  border-top-color:#facc15;
+  animation:spin .9s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status-title{
+  font-size:clamp(18px,1.7vw,24px);
+  font-weight:900;color:#fffbeb
+}
+.status-sub{
+  font-size:clamp(13px,1.1vw,15px);
+  color:#d8b4fe;font-weight:700
+}
+.ok-badge{
+  display:none;
+  align-items:center;justify-content:center;
+  width:54px;height:54px;border-radius:50%;
+  background:rgba(74,222,128,.16);
+  border:2px solid #4ade80;
+  color:#4ade80;font-size:28px;font-weight:900
+}
+.err-box{
+  display:none;
+  width:min(100%,540px);
+  padding:16px 20px;
+  border-radius:16px;
+  background:rgba(127,29,29,.35);
+  border:1.5px solid rgba(248,113,113,.75);
+  color:#fecaca;font-size:14px;font-weight:700
+}
+.actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px
+}
+.btn{
+  padding:11px 22px;border-radius:14px;
+  border:1.5px solid rgba(192,132,252,.78);
+  background:linear-gradient(115deg,rgba(126,34,206,.92),rgba(76,29,149,.92));
+  color:#fffbeb;font:800 14px/1.1 "Cairo","Tahoma",Arial,sans-serif;
+  cursor:pointer;text-decoration:none
+}
+.btn.gold{
+  background:linear-gradient(115deg,#9333ea 0%,#c084fc 45%,#facc15 85%,#f59e0b 100%);
+  color:#12081f;border:none
+}
+#log{
+  display:none;
+  width:100%;max-height:170px;overflow:auto;
+  text-align:left;direction:ltr;
+  padding:12px 14px;border-radius:14px;
+  background:rgba(6,4,12,.88);
+  border:1px solid rgba(192,132,252,.4);
+  font:12px/1.5 "Courier New",Courier,monospace;color:#c4b5fd
+}
+.footer{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:20px;padding:22px
+}
+.footer-by-line{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:6px;
+  font-family:"Cairo","Tahoma",Arial,sans-serif;
+  font-size:clamp(15px,1.35vw,19px);font-weight:800;
+  color:#facc15;letter-spacing:.04em;
+  text-shadow:0 2px 14px rgba(250,204,21,.32)
+}
+.dot-green{
+  width:9px;height:9px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 10px rgba(74,222,128,.85);
+  flex-shrink:0
+}
+.contact-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:22px;width:100%
+}
+.srv-pill{
+  padding:9px 20px;
+  background:linear-gradient(120deg,rgba(168,85,247,.28),rgba(126,34,206,.24));
+  border:1.5px solid rgba(192,132,252,.65);border-radius:999px;
+  color:#fffbeb;font-size:14px;font-weight:700;white-space:nowrap
+}
+.footer-phone{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  direction:ltr;unicode-bidi:embed;
+  font:800 clamp(14px,1.15vw,16px)/1.1 "Courier New",Courier,monospace;
+  color:#fffbeb;
+  background:linear-gradient(125deg,rgba(46,7,82,.92) 0%,rgba(26,18,9,.96) 100%);
+  border:1.5px solid rgba(192,132,252,.85);
+  border-radius:999px;padding:10px 26px;letter-spacing:.12em;
+  white-space:nowrap
+}
+.phone-ico{width:18px;height:18px;flex-shrink:0}
+.phone-ico.wa{color:#4ade80}
+.phone-ico.tel{color:#fde047}
+.copyright-bar{
+  margin-top:4px;padding-top:14px;width:100%;
+  border-top:1px solid rgba(192,132,252,.28);
+  text-align:center;font-size:13px;font-weight:700;color:#e9d5ff
+}
+.copyright-bar span{color:#facc15}
+@media (max-width:760px){
+  .contact-row{gap:14px}
+  .footer-phone{order:1;width:100%;max-width:290px}
+}
+</style>
+</head>
+<body>
+<div id="w">
+  <div class="bubble brand">
+    <div class="brand-title">
+      <span class="star-gold" aria-hidden="true">★</span>
+      <span>المنسي لخدمات البلايستيشن</span>
+      <span class="star-gold" aria-hidden="true">★</span>
+    </div>
+    <span class="brand-sub">Mansy PS Hack • 9.XX - 14.04</span>
+  </div>
 
-      #msg {
-        position: fixed;
-        top: 50%;
-        left: 0;
-        right: 0;
-        transform: translateY(-50%);
-        text-align: center;
-        font-size: 15px;
-        font-weight: 800;
-        color: #ef4444;
-        display: none;
-        padding: 0 20px;
-      }
-      #loader-credit {
-        position: fixed;
-        bottom: 18px;
-        left: 0;
-        right: 0;
-        text-align: center;
-        font-family: "Cairo","Tahoma",Arial,sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        color: rgba(216,180,254,.82);
-        letter-spacing: .04em;
-        pointer-events: none;
-      }
-      #loader-credit span { color: #facc15; }
+  <div class="bubble stage">
+    <div class="status-card">
+      <div class="ok-badge" id="ok-badge">✓</div>
+      <div class="spinner" id="spinner"></div>
+      <div class="status-title" id="st-title">جاري تحميل وتفعيل الجيلبريك...</div>
+      <div class="status-sub" id="st-sub">يرجى الانتظار وعدم إغلاق المتصفح</div>
+    </div>
+    <div class="err-box" id="err-box"></div>
+    <div class="actions">
+      <a class="btn" href="index.html">العودة للقائمة الرئيسية</a>
+      <button class="btn gold" type="button" id="retry-btn">إعادة المحاولة</button>
+    </div>
+    <pre id="log"></pre>
+  </div>
 
-      #success {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        text-align: center;
-        padding: 24px 32px;
-        border-radius: 22px;
-        background: linear-gradient(145deg,rgba(24,14,42,.95),rgba(26,20,12,.95));
-        border: 1px solid rgba(192,132,252,.45);
-        box-shadow: 0 20px 50px rgba(0,0,0,.8);
-      }
-      #success-check {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: linear-gradient(135deg,#4ade80,#22c55e);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-      }
-      #success-check svg {
-        width: 38px;
-        height: 38px;
-        stroke: #07050d;
-        stroke-width: 3.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        fill: none;
-      }
-      #success-check svg polyline {
-        stroke-dasharray: 50;
-        stroke-dashoffset: 50;
-        animation: drawCheck 0.35s ease 0.3s forwards;
-      }
-      #success-label {
-        font-size: 22px;
-        font-weight: 900;
-        color: #4ade80;
-        animation: fadeUp 0.4s ease 0.2s both;
-      }
-      #success-by {
-        font-family: "Amiri","Noto Kufi Arabic","Tahoma",serif;
-        font-size: 16px;
-        font-weight: 700;
-        color: #d8b4fe;
-      }
-      #success-by span { color: #facc15; }
-      @keyframes popIn {
-        0%   { transform: scale(0); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-      }
-      @keyframes drawCheck {
-        to { stroke-dashoffset: 0; }
-      }
-      @keyframes fadeUp {
-        0%   { opacity: 0; transform: translateY(10px); }
-        100% { opacity: 1; transform: translateY(0); }
-      }
-
-      #wrap { padding: 0; }
-      #state, #out { display: none; }
-
-      body.done  #spin,
-      body.fail  #spin  { display: none; }
-
-      body.done  #success { display: flex; }
-      body.fail  #msg     { display: block; }
-
-      body.log   #spin,
-      body.log   #msg,
-      body.log   #success,
-      body.log   #loader-credit { display: none; }
-      body.log   #wrap    { padding: 20px; }
-      body.log   #state   { display: block; font-size: 16px; font-weight: 800; margin-bottom: 12px; color: #facc15; }
-      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #0d0817; border: 1px solid rgba(192,132,252,.35); border-radius: 14px; padding: 14px; height: calc(100vh - 120px); overflow: auto; }
-
-      .ok   { color: #4ade80; }
-      .bad  { color: #ef4444; }
-      .warn { color: #fde047; }
-      code  { color: #fffbeb; background: rgba(147,51,234,.3); padding: 2px 6px; border-radius: 6px; }
-    </style>
-  </head>
-  <body>
-    <div id="brand">
-      <div class="brand-title"><span class="brand-stars">★</span>المنسي لخدمات البلايستيشن<span class="brand-stars">★</span></div>
-      <div class="brand-meta">Mansy PS Hack • 9.XX - 14.04</div>
-      <div class="brand-phone">
+  <div class="bubble footer">
+    <div class="footer-by-line">
+      <span class="dot-green" aria-hidden="true"></span>
+      <span>تمت بواسطة م. محمد المنسي</span>
+      <span class="dot-green" aria-hidden="true"></span>
+    </div>
+    <div class="contact-row">
+      <span class="srv-pill">بيع</span>
+      <span class="srv-pill">صيانة</span>
+      <div class="footer-phone">
         <svg class="phone-ico wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.2-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.1.1.8-.1 1.4z"/>
         </svg>
@@ -207,157 +225,63 @@
           <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z"/>
         </svg>
       </div>
+      <span class="srv-pill">دعم</span>
+      <span class="srv-pill">تنزيل ألعاب</span>
     </div>
+    <div class="copyright-bar">&copy; <span>هندسة وتصميم</span> م. محمد المنسي</div>
+  </div>
+</div>
 
-    <div id="spin"></div>
-    <div id="msg" data-i18n="restart_console">يرجى إعادة تشغيل الجهاز</div>
-    <div id="loader-credit">&copy; <span>هندسة وتصميم</span> م. محمد المنسي</div>
+<script src="rpc_worker.js"></script>
+<script>
+(function () {
+  var hashStr = (location.hash || "").replace(/^#/, "");
+  var opts = new URLSearchParams(hashStr || location.search);
+  var payload = (opts.get("payload") || "goldhen").toLowerCase();
+  var showLog = opts.get("log") === "1";
 
-    <div id="success">
-      <div id="success-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="4,13 9,18 20,7" />
-        </svg>
-      </div>
-      <div id="success-label" data-i18n="jb_success">تم التفعيل بنجاح</div>
-      <div id="success-by"><span>تمت بواسطة</span> م. محمد المنسي</div>
-    </div>
+  var titleEl = document.getElementById("st-title");
+  var subEl = document.getElementById("st-sub");
+  var spinnerEl = document.getElementById("spinner");
+  var okBadge = document.getElementById("ok-badge");
+  var errBox = document.getElementById("err-box");
+  var logEl = document.getElementById("log");
+  var retryBtn = document.getElementById("retry-btn");
 
-    <div id="wrap"><div id="state"></div><div id="out"></div></div>
+  if (showLog) logEl.style.display = "block";
 
-    <script src="js/i18n.js"></script>
-    <script>
-      if (typeof grApply === "function") { try { grApply(); } catch (e) {} }
-      var rawQuery = location.search || location.hash.slice(1);
-      var urlParams = new URLSearchParams(rawQuery);
-      var payload = urlParams.get("payload");
-      if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
+  function appendLog(msg) {
+    if (!showLog) return;
+    logEl.textContent += msg + "\n";
+    logEl.scrollTop = logEl.scrollHeight;
+  }
 
-      var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
-      if (fwMatch) {
-        var fwMinor = parseInt(fwMatch[2], 16).toString(16);
-        if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
-        if (fwMatch[1] + "." + fwMinor === "14.04") {
-          var whParam = urlParams.get("webhook");
-          var whCk = urlParams.get("webhook_ck") === "1";
-          if (!whParam && location.search && location.hash) {
-            try {
-              var hp = new URLSearchParams(location.hash.slice(1));
-              whParam = hp.get("webhook");
-              if (!whCk) whCk = hp.get("webhook_ck") === "1";
-            } catch (e) {}
-          }
-          var whRe = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+(?:\?thread_id=\d+)?$/;
-          if (whParam && whRe.test(whParam)) {
-            (function (whUrl) {
-              window.__gr1404WebhookCk = whCk;
-              window.__grSendWebhook = function (content, fileText, fileName, sync) {
-                var text = String(content || "PS4 14.04 log").slice(0, 1950);
-                var fd = null;
-                try {
-                  fd = new FormData();
-                  fd.append("payload_json", JSON.stringify({ content: text }));
-                  if (fileText != null && fileText !== "") {
-                    fd.append(
-                      "files[0]",
-                      new Blob([String(fileText)], { type: "text/plain" }),
-                      fileName || "ps4-1404-log.txt"
-                    );
-                  }
-                } catch (e) { fd = null; }
-                if (!fd) return sync ? undefined : Promise.resolve(false);
-                if (sync) {
-                  try {
-                    var sx = new XMLHttpRequest();
-                    sx.open("POST", whUrl, false);
-                    sx.send(fd);
-                  } catch (e) {}
-                  return;
-                }
-                return new Promise(function (resolve) {
-                  var done = false;
-                  var finish = function (ok) {
-                    if (done) return;
-                    done = true;
-                    resolve(ok);
-                  };
-                  var timer = setTimeout(function () { finish(false); }, 5000);
-                  if (typeof fetch === "function") {
-                    try {
-                      fetch(whUrl, { method: "POST", mode: "no-cors", body: fd })
-                        .then(function () { clearTimeout(timer); finish(true); })
-                        .catch(function () { clearTimeout(timer); finish(false); });
-                      return;
-                    } catch (e) {}
-                  }
-                  try {
-                    var ax = new XMLHttpRequest();
-                    ax.open("POST", whUrl, true);
-                    ax.timeout = 5000;
-                    ax.onloadend = function () { clearTimeout(timer); finish(true); };
-                    ax.onerror = function () { clearTimeout(timer); finish(false); };
-                    ax.ontimeout = function () { clearTimeout(timer); finish(false); };
-                    ax.send(fd);
-                  } catch (e) {
-                    clearTimeout(timer);
-                    finish(false);
-                  }
-                });
-              };
-            })(whParam);
-          }
+  function showSuccess(msg) {
+    spinnerEl.style.display = "none";
+    okBadge.style.display = "flex";
+    errBox.style.display = "none";
+    titleEl.textContent = msg || "نجح الجيلبريك";
+    subEl.textContent = "تمت بواسطة م. محمد المنسي";
+  }
 
-          var origParams = new URLSearchParams(rawQuery);
-          origParams.delete("webhook");
-          origParams.delete("webhook_ck");
-          var origQs = origParams.toString();
-          var origUrl = location.pathname + (origQs ? ((location.search ? "?" : "#") + origQs) : "");
+  function showError(msg) {
+    spinnerEl.style.display = "none";
+    errBox.style.display = "block";
+    errBox.textContent = msg || "تعذر إتمام التحميل، جرّب إعادة المحاولة.";
+    titleEl.textContent = "حدث خطأ أثناء التحميل";
+  }
 
-          var q1404 = new URLSearchParams(rawQuery);
-          q1404.delete("webhook");
-          q1404.delete("webhook_ck");
-          if (!q1404.has("h1")) q1404.set("h1", "1");
-          if (!q1404.has("repl")) q1404.set("repl", "1");
-          if (!q1404.has("verbose")) q1404.set("verbose", "1");
-          if (!q1404.has("slots")) q1404.set("slots", "5000000");
-          if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
-          if (!q1404.has("pro_dmem_manual")) q1404.set("pro_dmem_manual", "1");
-          var qs1404 = q1404.toString();
-          window.__gr1404Query = qs1404;
-          try {
-            history.replaceState(
-              null,
-              "",
-              location.pathname + (location.search ? "?" : "#") + qs1404
-            );
-          } catch (e) {
-            window.__gr1404ReplaceErr = String((e && e.message) || e);
-          }
-          if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
-            try { location.hash = qs1404; } catch (e) {}
-          }
-          window.__cleanBar = function () {
-            try { history.replaceState(null, "", origUrl); } catch (e) {}
-          };
-        }
-      }
+  window.mansyLoadDone = showSuccess;
+  window.mansyLoadError = showError;
+  window.mansyLog = appendLog;
 
-      function loaderError() {
-        document.body.className = "fail";
-        var m = typeof grT === "function" ? grT("loader_error") : "تعذر تحميل أداة التفعيل";
-        document.getElementById("msg").textContent = m;
-        if (typeof window.__grSendWebhook === "function") {
-          try {
-            window.__grSendWebhook(
-              "PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
-              "UA: " + navigator.userAgent + "\nError: " + m,
-              "ps4-1404-loader-error.txt",
-              false
-            );
-          } catch (e) {}
-        }
-      }
-    </script>
-    <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
-  </body>
+  retryBtn.onclick = function () {
+    location.reload();
+  };
+
+  subEl.textContent = "Payload: " + payload.toUpperCase() + " • يرجى الانتظار...";
+  appendLog("Starting payload: " + payload);
+})();
+</script>
+</body>
 </html>
