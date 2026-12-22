@@ -19,8 +19,9 @@
         font: 14px/1.7 "Cairo","Tahoma",Arial,sans-serif;
         display: flex;
         flex-direction: column;
-        padding: 18px 16px 24px;
-        gap: 20px;
+        justify-content: space-between;
+        padding: 20px 16px 24px;
+        gap: 24px;
       }
       #brand {
         width: min(96vw, 1080px);
@@ -72,13 +73,22 @@
       .phone-ico.wa { color: #4ade80; }
       .phone-ico.tel { color: #fde047; }
 
+      /* مساحة الوسط: بتفصل الإطار العلوي عن السفلي وتمركز الدائرة والنجاح في النص بالظبط */
+      #center-stage {
+        flex: 1 0 auto;
+        min-height: clamp(240px, 38dvh, 420px);
+        width: min(96vw, 1080px);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 24px 12px;
+      }
+
       #spin {
-        position: fixed;
-        top: calc(50% + 20px);
-        left: 50%;
-        width: 48px;
-        height: 48px;
-        margin: -24px 0 0 -24px;
+        width: 54px;
+        height: 54px;
         border: 4px solid rgba(192,132,252,.28);
         border-top-color: #facc15;
         border-right-color: #c084fc;
@@ -88,13 +98,8 @@
       @keyframes spin { to { transform: rotate(360deg); } }
 
       #msg {
-        position: fixed;
-        top: 50%;
-        left: 0;
-        right: 0;
-        transform: translateY(-50%);
         text-align: center;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 800;
         color: #ef4444;
         display: none;
@@ -103,7 +108,7 @@
 
       #loader-footer {
         width: min(96vw, 1080px);
-        margin: auto auto 0;
+        margin: 0 auto;
         padding: 18px 22px 16px;
         border: 1.5px solid rgba(192,132,252,.78);
         border-radius: 22px;
@@ -167,16 +172,13 @@
       #loader-credit span { color: #facc15; }
 
       #success {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
         display: none;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 16px;
         text-align: center;
-        padding: 24px 32px;
+        padding: 26px 34px;
         border-radius: 22px;
         background: linear-gradient(145deg,rgba(24,14,42,.96),rgba(20,14,28,.96));
         border: 1.5px solid rgba(192,132,252,.72);
@@ -231,7 +233,7 @@
         100% { opacity: 1; transform: translateY(0); }
       }
 
-      #wrap { padding: 0; }
+      #wrap { padding: 0; width: 100%; }
       #state, #out { display: none; }
 
       body.done  #spin,
@@ -240,13 +242,12 @@
       body.done  #success { display: flex; }
       body.fail  #msg     { display: block; }
 
-      body.log   #spin,
-      body.log   #msg,
-      body.log   #success,
+      body.log   { justify-content: flex-start; }
+      body.log   #center-stage { display: none; }
       body.log   #loader-footer { display: none; }
-      body.log   #wrap    { padding: 20px; }
+      body.log   #wrap    { width: min(96vw, 1080px); margin: 0 auto; padding: 12px 0 0; }
       body.log   #state   { display: block; font-size: 16px; font-weight: 800; margin-bottom: 12px; color: #facc15; }
-      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #0d0817; border: 1px solid rgba(192,132,252,.35); border-radius: 14px; padding: 14px; height: calc(100vh - 120px); overflow: auto; }
+      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #0d0817; border: 1px solid rgba(192,132,252,.35); border-radius: 14px; padding: 14px; height: calc(100vh - 220px); overflow: auto; }
 
       .ok   { color: #4ade80; }
       .bad  { color: #ef4444; }
@@ -269,17 +270,19 @@
       </div>
     </div>
 
-    <div id="spin"></div>
-    <div id="msg" data-i18n="restart_console">يرجى إعادة تشغيل الجهاز</div>
+    <div id="center-stage">
+      <div id="spin"></div>
+      <div id="msg" data-i18n="restart_console"></div>
 
-    <div id="success">
-      <div id="success-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="4,13 9,18 20,7" />
-        </svg>
+      <div id="success">
+        <div id="success-check">
+          <svg viewBox="0 0 24 24">
+            <polyline points="4,13 9,18 20,7" />
+          </svg>
+        </div>
+        <div id="success-label" data-i18n="jb_success">تم التفعيل بنجاح</div>
+        <div id="success-by"><span>تمت بواسطة</span> م. محمد المنسي</div>
       </div>
-      <div id="success-label" data-i18n="jb_success">تم التفعيل بنجاح</div>
-      <div id="success-by"><span>تمت بواسطة</span> م. محمد المنسي</div>
     </div>
 
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
