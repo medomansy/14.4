@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
@@ -23,7 +23,7 @@ html,body{
 #w{
   width:min(96vw,1080px);
   min-height:min(86dvh,790px);
-  display:flex;flex-direction:column;justify-content:space-between;gap:30px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:34px;
   padding:30px 28px 24px;
   background:linear-gradient(145deg,rgba(16,6,32,.96),rgba(19,14,9,.96));
   border:2px solid rgba(250,204,21,.72);
@@ -42,7 +42,8 @@ html,body{
 .bubble::before{content:none}
 .brand{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;gap:6px;padding:20px 22px
+  text-align:center;gap:6px;padding:20px 22px;
+  margin-bottom:6px
 }
 .brand-title{
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
@@ -62,7 +63,7 @@ html,body{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:14px;
-  margin-bottom:6px
+  margin:4px 0 6px
 }
 .row{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
@@ -75,7 +76,7 @@ html,body{
 .ok{color:#4ade80}.warn{color:#fde047}.err{color:#ef4444}.unsup-purp{color:#a855f7}.dim{color:#94a3b8}
 #picker{
   display:none;
-  margin:8px 0
+  margin:10px 0
 }
 .ptitle{font-size:clamp(13px,1.05vw,15px);color:#ef4444;margin-bottom:12px;text-align:center;font-weight:700}
 .btns{display:flex;gap:14px}
@@ -99,21 +100,20 @@ html,body{
 
 .footer{
   display:flex;flex-direction:column;align-items:center;text-align:center;
-  gap:22px;padding:24px 22px 20px;margin-top:8px
+  gap:22px;padding:24px 22px 20px;margin-top:10px
 }
-.footer-by-bubble{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:10px 30px;
-  border-radius:999px;
-  background:linear-gradient(125deg,rgba(59,7,100,.82),rgba(36,27,13,.92));
-  border:1.5px solid rgba(250,204,21,.82);
-  box-shadow:0 6px 18px rgba(0,0,0,.38)
+.footer-by-line{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:"Cairo","Tahoma",Arial,sans-serif;
+  font-size:clamp(15px,1.35vw,19px);font-weight:800;
+  color:#facc15;letter-spacing:.04em;
+  text-shadow:0 2px 14px rgba(250,204,21,.32)
 }
-.footer-name{
-  font-family:"Amiri","Noto Kufi Arabic","Tahoma",serif;
-  font-size:clamp(17px,1.5vw,22px);font-weight:900;
-  color:#facc15;
-  text-shadow:0 2px 14px rgba(250,204,21,.35)
+.dot-green{
+  width:9px;height:9px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 10px rgba(74,222,128,.85);
+  flex-shrink:0
 }
 .contact-row{
   display:flex;
@@ -163,7 +163,7 @@ html,body{
 
 html[dir="rtl"] .lbl{white-space:nowrap}
 @media (max-height:740px){
-  #w{min-height:auto;gap:22px;padding:20px}
+  #w{min-height:auto;gap:24px;padding:20px}
   .bubble{padding:14px 16px}
   .row{padding:10px 14px}
 }
@@ -197,8 +197,10 @@ html[dir="rtl"] .lbl{white-space:nowrap}
     <div id="note"></div>
   </div>
   <div class="bubble footer">
-    <div class="footer-by-bubble">
-      <div class="footer-name">تمت بواسطة م. محمد المنسي</div>
+    <div class="footer-by-line">
+      <span class="dot-green" aria-hidden="true"></span>
+      <span>تمت بواسطة م. محمد المنسي</span>
+      <span class="dot-green" aria-hidden="true"></span>
     </div>
     <div class="contact-row">
       <span class="srv-pill">بيع</span>
@@ -247,7 +249,7 @@ html[dir="rtl"] .lbl{white-space:nowrap}
     };
 
     var key = null, fwnum = null;
-    var m = /PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent);
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
     if (m) {
         var ms = parseInt(m[2], 16).toString(16);
         if (ms.length < 2) ms = "0" + ms;
@@ -400,10 +402,3 @@ html[dir="rtl"] .lbl{white-space:nowrap}
 </script>
 </body>
 </html>
-"""
-
-with open("index-v3.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved index-v3.html successfully")
-
