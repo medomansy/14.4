@@ -241,12 +241,18 @@
         animation: fadeUp 0.4s ease 0.2s both;
       }
       #success-by {
-        font-family: "Amiri","Noto Kufi Arabic","Tahoma",serif;
+        font-family: "Cairo","Tahoma",Arial,sans-serif;
         font-size: 16px;
-        font-weight: 700;
-        color: #d8b4fe;
+        font-weight: 600;
+        font-style: normal;
+        color: #facc15;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
       }
       #success-by span { color: #facc15; }
+      #success-by .by-star { color: #facc15; font-size: 13px; line-height: 1; }
       @keyframes popIn {
         0%   { transform: scale(0); opacity: 0; }
         100% { transform: scale(1); opacity: 1; }
@@ -280,6 +286,14 @@
       .warn { color: #fde047; }
       code  { color: #fffbeb; background: rgba(147,51,234,.3); padding: 2px 6px; border-radius: 6px; }
     </style>
+      <style id="no-progress-flash">
+      progress, [role="progressbar"], .progress, .loading-bar, .topbar-progress {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      html, body { -webkit-tap-highlight-color: transparent; }
+    </style>
   </head>
   <body>
     <div id="brand">
@@ -311,7 +325,7 @@
           </svg>
         </div>
         <div id="success-label" data-i18n="jb_success">نجح الجيلبريك</div>
-        <div id="success-by"><span>تمت بواسطة</span> م. محمد المنسي</div>
+        <div id="success-by"><span>تمت بواسطة</span> م. محمد المنسي <span class="by-star" aria-hidden="true">★</span></div>
       </div>
     </div>
 
@@ -486,6 +500,26 @@
           } catch (e) {}
         }
       }
+    </script>
+        <script>
+      (function () {
+        function hideBars() {
+          try {
+            var els = document.querySelectorAll("progress,[role=progressbar]");
+            for (var i = 0; i < els.length; i++) {
+              els[i].style.display = "none";
+              els[i].style.opacity = "0";
+            }
+          } catch (e) {}
+        }
+        hideBars();
+        if (typeof MutationObserver === "function") {
+          try {
+            var mo = new MutationObserver(hideBars);
+            mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+          } catch (e) {}
+        }
+      })();
     </script>
     <script type="module" src="./js/jb.js" onerror="loaderError()"></script>
   </body>
